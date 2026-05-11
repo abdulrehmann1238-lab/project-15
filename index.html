@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradier Flow | Institutional Trading Automation</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Import Map for Singleton Preact -->
+    <script type="importmap">
+    {
+        "imports": {
+            "preact": "https://esm.sh/preact",
+            "preact/hooks": "https://esm.sh/preact/hooks",
+            "htm": "https://esm.sh/htm"
+        }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            ivory: '#F7F8FA',
+                            card: '#FFFFFF',
+                            border: 'rgba(0,0,0,0.06)',
+                            primary: '#4A6CF7',
+                            secondary: '#6C7A89',
+                            accent: '#8FA8FF',
+                            success: '#16A34A',
+                            warning: '#F59E0B',
+                            danger: '#DC2626',
+                            slate: '#1E293B',
+                            pearl: '#F1F5F9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F7F8FA; color: #1E293B; overflow-x: hidden; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        #loader { position: fixed; inset: 0; background: #F7F8FA; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
+        .logo-bar { width: 8px; background: #4A6CF7; border-radius: 4px; transform: scaleY(0); }
+        .progress-line { width: 0%; height: 2px; background: #4A6CF7; position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); }
+    </style>
+</head>
+<body>
+    <div id="loader">
+        <div class="relative flex flex-col items-center">
+            <div class="flex gap-1 mb-8">
+                <div class="logo-bar h-10"></div>
+                <div class="logo-bar h-10"></div>
+            </div>
+            <h1 class="text-2xl font-display font-medium tracking-tight text-brand-slate">TRADIER FLOW</h1>
+        </div>
+        <div class="progress-line"></div>
+    </div>
+
+    <div id="app"></div>
+    
+    <script type="module">
+        import './js/app.js?v=6';
+        
+        window.addEventListener('load', () => {
+            gsap.to('.logo-bar', { scaleY: 1, duration: 0.5, stagger: 0.1 });
+            gsap.to('.progress-line', { width: '200px', duration: 1 });
+            gsap.to('#loader', { opacity: 0, duration: 0.5, delay: 0.5, onComplete: () => {
+                document.getElementById('loader').style.display = 'none';
+            }});
+        });
+    </script>
+</body>
+</html>

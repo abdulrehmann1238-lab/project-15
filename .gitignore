@@ -1,0 +1,12 @@
+.DS_Store
+node_modules
+.env
+*.log
+.gemini
+.tempmediaStorage
+brain/
+scratch/
+implementation_plan.md
+task.md
+walkthrough.md
+server.ps1

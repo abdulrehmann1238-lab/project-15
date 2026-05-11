@@ -1,0 +1,9 @@
+# Netlify Configuration
+[build]
+  publish = "."
+
+# Handle SPA routing for potential future path-based migration
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
